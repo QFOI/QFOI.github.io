@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>真实世界仿真题库 · SFRW</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#152c39;--muted:#5b7080;--faint:#6c7e8b;--line:#dce5e9;--bg:#f4f7f9;--teal:#00766c;--dark:#092c39;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;font:14px/1.58 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a,select{cursor:pointer}
+button,a,select,input{touch-action:manipulation}
+button{border:0;background:none;padding:0}
+button:disabled{cursor:default;opacity:.4}
+a{text-decoration:none;color:var(--teal)}
+h1,h2,h3,p{margin:0}
+a:hover,.text-button:hover{color:#005a53}
+button:hover:not(:disabled){transition:background .15s,color .15s,border-color .15s}
+:focus-visible{outline:3px solid #24a7ba;outline-offset:3px}
+[hidden]{display:none!important}
+svg{height:1.2em;width:1.2em;flex:none;vertical-align:middle}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+.skip{position:absolute;top:-80px;left:8px;padding:12px;background:white;z-index:30}
+.skip:focus{top:4px}
+.row,.bar,.brand,nav,.actions,.button,.text-button,.icon-button,.toolbar,.filters,.search,.select,#pages{display:flex;align-items:center;gap:10px}
+.row{justify-content:space-between}
+header{background:white;position:sticky;top:0;z-index:5;box-shadow:0 1px 0 #0c273513}
+.bar{height:66px;gap:48px}
+.brand{font-weight:800;letter-spacing:1px;font-size:22px;color:var(--dark);gap:9px}
+#mark{display:grid;place-items:center;background:var(--dark);color:#75e4c9;border-radius:9px;width:33px;height:33px}
+#mark svg{width:23px;height:23px}
+nav{align-self:stretch;gap:34px}
+nav a{display:grid;place-items:center;font-size:14px;font-weight:550;color:var(--muted);position:relative}
+nav a.current,nav a:hover{color:var(--teal)}
+nav a.current:after{content:"";height:3px;border-radius:4px;width:100%;position:absolute;bottom:0;background:var(--teal)}
+.button,.text-button,.icon-button{justify-content:center;gap:7px;font-weight:550;font-size:13px;min-height:37px;white-space:nowrap}
+.button{border:1px solid #cddbe0;background:white;color:var(--ink);padding:0 15px;border-radius:8px;box-shadow:0 1px 2px #152c3906}
+.button:hover{background:#f0fbf9;border-color:#94bdb7}
+.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.primary:hover{color:white;background:#006359;border-color:#006359}
+.text-button{color:var(--muted);padding:0 7px}
+.icon-button{width:34px;height:34px;min-height:0;color:var(--muted);border-radius:6px}
+.icon-button:hover{background:#eaf1f3}
+#access{margin-left:auto}
+.hero{color:white;overflow:hidden;background:radial-gradient(ellipse at 79% 57%,#174657,#092f41 46%,#092736 82%)}
+.intro{position:relative;isolation:isolate;padding:44px 0 88px}
+#field{position:absolute;z-index:-1;right:-6%;height:100%;width:72%;top:0;mask-image:linear-gradient(90deg,transparent,#000 28%)}
+.eyebrow,#asof,#detail-no{display:flex;align-items:center;gap:10px;font:11.5px/1.5 var(--mono);letter-spacing:1.6px;color:#75d8cb}
+.eyebrow i{width:21px;height:2px;background:#54cdba}
+h1{font-size:clamp(32px,3.3vw,46px);letter-spacing:1px;font-weight:650;margin:12px 0 6px;line-height:1.34}
+.hero p{color:#d0dee4;font-size:15px}
+#asof{color:#a6c2cc;margin-top:21px;letter-spacing:.25px;gap:7px;font-size:12px}
+#stats{display:grid;grid-template-columns:repeat(5,1fr);background:white;border:1px solid var(--line);border-radius:14px;position:relative;margin-top:-48px;box-shadow:0 7px 20px #07324b06;overflow:hidden}
+.stat{text-align:left;padding:20px 23px 19px;isolation:isolate;position:relative;min-width:0}
+.stat+.stat:before{content:"";position:absolute;left:0;top:21%;height:60%;width:1px;background:var(--line)}
+.stat.active,.stat:hover{background:#f1fbf9}
+.stat.active:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:#179284}
+.stat>span{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px;font-weight:500}
+.stat svg{color:var(--teal);height:17px;width:17px}
+.stat strong{font-size:34px;line-height:1.25;font-weight:650;display:block;margin:6px 0 4px;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.stat em{font-size:14px;letter-spacing:0;color:var(--faint);font-weight:400;font-style:normal;margin-left:5px}
+.stat small,.pager small{font-size:12.5px;color:var(--muted)}
+#catalog,#rules{margin-top:35px}
+h2{font-size:23px;letter-spacing:.25px;line-height:1.4;font-weight:650}
+#count{padding:2px 9px;border-radius:7px;color:#486372;background:#e5edf1;font:600 13px/1.6 var(--mono)}
+.toolbar{justify-content:space-between;margin:18px 0 14px;gap:12px}
+.search,.select{height:41px;background:white;border:1px solid #d5e0e6;border-radius:8px}
+.search{padding:0 11px;flex:1;max-width:432px;color:var(--faint)}
+.search input{width:0;flex:1;outline:none;border:0;background:transparent;color:var(--ink);font-size:14px}
+.search input::placeholder{color:#758792}
+.search:focus-within,.select:focus-within{box-shadow:0 0 0 3px #00968314;border-color:#418c89}
+.search svg{width:18px;height:18px}
+kbd{color:var(--faint);background:#fafbfc;font:12px/19px var(--mono);border:1px solid var(--line);border-radius:4px;width:20px;text-align:center}
+.select{position:relative}
+.select svg{pointer-events:none;position:absolute;right:10px;color:var(--muted);height:15px}
+select{outline:0;font-size:13px;border:0;appearance:none;background:none;height:100%;width:100%;padding:0 34px 0 13px;min-width:111px}
+.select:has(select.picked){background:#eaf8f6;color:var(--teal);border-color:#a2d5ca}
+.table-box,.rule-list,details{border-radius:12px;background:white;border:1px solid var(--line);overflow:hidden}
+table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}
+th,td{padding:13px 12px;border-bottom:1px solid #e6ecef}
+th{background:#edf2f5;color:#526879;font-size:12.5px;font-weight:550;padding-block:11px}
+th:first-child,td:first-child{width:8%;padding-left:23px}
+th:nth-child(2){width:37%}
+th:nth-child(3){width:13%}
+th:nth-child(4){width:12%}
+th:nth-child(5){width:14%}
+th:nth-child(6){width:12%}
+th:last-child{width:4%}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr:focus-within{background:#f1faf9}
+td:first-child{color:#637d8a;font:13px var(--mono);letter-spacing:.25px}
+td:nth-child(3){font-size:13px;color:#445a69}
+td:last-child{color:#859ba7;text-align:center}
+td strong{font-size:15px;display:block;font-weight:600}
+.task-open{text-align:left;max-width:100%;display:block}
+.task-open:hover{color:var(--teal)}
+.slug{display:block;color:#69808e;font:11.5px/1.52 var(--mono);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.hardware{display:inline-flex;font:600 12px/1.5 var(--mono);padding:2px 7px;border-radius:5px;letter-spacing:.3px;background:#edf2f6;color:#4d6374}
+.hardware.gpu{background:#eeedfa;color:#6251a6}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px;border-radius:6px;white-space:nowrap;background:#edf2f5;color:#536b7a;font-weight:500}
+.badge:before{content:"";height:6px;width:6px;background:currentColor;border-radius:50%}
+.badge.target,.badge.pass{color:#00685a;background:#dff5ef}
+.badge.ceiling,.badge.fail{color:#ac3a2a;background:#ffede7}
+.badge.review,.badge.partial{color:#88560c;background:#fff3dd}
+.badge.pending{color:#456586;background:#eaf1fa}
+.pager{padding:15px 22px}
+#pages{gap:4px}
+#pages button{font:13px var(--mono);border-radius:6px;height:31px;width:31px;color:var(--muted)}
+#pages button:not(:disabled):hover{background:#edf6f5}
+#pages button[aria-current]{color:white;background:var(--teal)}
+#blank{padding:55px 20px;text-align:center;border-bottom:1px solid var(--line)}
+#blank p{margin:8px auto 18px;color:var(--muted)}
+#blank button{margin:auto}
+#rules{margin-top:48px;margin-bottom:42px}
+#findings{margin-top:12px;font-size:14px;line-height:2;color:var(--muted)}
+#findings button{font-weight:600;color:var(--teal);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a4cfc9}
+.rule-list{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 14px}
+.rule-list article{padding:22px 24px}
+.rule-list article+article{border-left:1px solid var(--line)}
+.rule-list b{font:600 13px var(--mono);color:var(--teal);letter-spacing:1px}
+h3{font-size:16px;font-weight:600;margin:6px 0}
+.rule-list p,details p{color:var(--muted);font-size:13px;line-height:1.8}
+details{margin:9px 0;border-radius:8px}
+summary{list-style:inside;cursor:pointer;padding:15px 19px;font-weight:500}
+summary::marker{color:var(--teal)}
+details p{padding:0 26px 17px 36px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:24px 0}
+footer strong{font-size:15px;letter-spacing:1px}
+#foot{flex:1;text-align:center}
+body:has(dialog[open]){overflow:hidden}
+dialog{padding:0;margin:0 0 0 auto;color:var(--ink);width:min(590px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;border:0;box-shadow:-10px 0 50px #061f3129;overscroll-behavior:contain}
+dialog::backdrop{background:#06243768;backdrop-filter:blur(2px)}
+.modal-top{padding:14px 26px;background:white;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+#detail-no{color:var(--teal);font-weight:650;font-size:13px}
+#close svg{height:21px;width:21px}
+#content{padding:25px 30px 55px}
+#detail-title{font-size:25px;overflow-wrap:anywhere}
+#content .slug{white-space:normal;overflow-wrap:anywhere;font-size:12.5px;margin:6px 0 15px}
+.tags,.links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#content h3{margin:24px 0 10px}
+#content p{line-height:1.75;color:var(--muted);font-size:14px;margin:8px 0}
+.audit{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:12px 0}
+.audit .row{padding:14px 16px;align-items:flex-start;gap:18px;font-size:13px}
+.audit .row+.row{border-top:1px solid var(--line)}
+.audit strong{font-weight:600}
+.audit small{font-size:12.5px;line-height:1.7;display:block;margin-top:3px;color:var(--muted)}
+.audit .row>.badge{margin-top:2px}
+.notice{background:#f0f7f8;padding:16px;border-radius:9px;margin:20px 0}
+.notice .button{margin-top:11px}
+#content p.hint{font-size:12px}
+#content .links{margin-top:14px}
+#content .links .button{white-space:normal;padding:8px 13px}
+#content pre{font:14px/1.68 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7f9;border:1px solid #e0eaec;padding:18px;border-radius:8px}
+#content details pre{margin:0;border:0;border-radius:0}
+#content details .links{margin:0 12px 14px}
+#content label{font-size:13px;display:block;margin-top:12px}
+#content input,#content textarea{display:block;margin-top:6px;width:100%;border:1px solid #bdcdd5;border-radius:6px;padding:8px}
+#content textarea{font:12px/1.5 var(--mono);height:145px;resize:vertical}
+#content .form-error{color:#a53628}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--dark);color:white;padding:10px 22px;border-radius:8px;z-index:12}
+@media(max-width:990px){
+ .stat{padding:17px 14px}.stat>span{font-size:12px}.stat small{font-size:11px}.stat strong{font-size:28px}
+ th,td{padding-inline:7px}th:first-child,td:first-child{padding-left:15px}
+ th:nth-child(2){width:33%}th:nth-child(5),th:nth-child(6){width:15%}
+ .rule-list{grid-template-columns:1fr 1fr}.rule-list article:nth-child(3){border:0}.rule-list article:nth-child(n+3){border-top:1px solid var(--line)}
+ .intro{padding:38px 0 81px}#field{right:-16%;width:77%}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:102px}
+ .wrap{width:92%}
+ .bar{height:auto;gap:0;flex-wrap:wrap;padding-top:10px}
+ .brand{font-size:19px}.brand #mark{width:29px;height:29px}
+ #access{font-size:12px;min-height:32px;padding-inline:11px}
+ nav{width:100%;order:3;gap:24px;margin-top:5px;height:41px}
+ nav a{font-size:13px}
+ .intro{padding:27px 0 57px}
+ .hero p{max-width:71%;font-size:13px;line-height:1.7}
+ .eyebrow{font-size:10px;letter-spacing:1.1px}
+ h1{margin:12px 0 7px;font-size:30px}
+ #asof{margin-top:14px;font-size:11px}
+ #field{width:105%;right:-49%;opacity:.62}
+ #stats{margin-top:-30px;grid-template-columns:repeat(6,1fr)}
+ .stat{grid-column:span 2;padding:13px 12px}
+ .stat:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)}
+ .stat:nth-child(4):before{display:none}
+ .stat strong{font-size:27px;margin:6px 0 0}
+ .stat small{display:none}.stat em{font-size:12px}
+ .stat>span{font-size:12px;gap:5px}.stat svg{width:14px}.stat.active:after{height:2px}
+ .title{gap:5px}.title h2{font-size:20px}.actions{gap:8px}
+ .actions .button,.actions .text-button{font-size:12px;padding:0 9px;min-height:33px;gap:4px}
+ #catalog{margin-top:26px}
+ .toolbar{display:block;margin:13px 0}
+ .search{max-width:none}.filters{margin-top:9px;gap:6px;flex-wrap:wrap}
+ .select{flex:1;height:38px}select{min-width:0;padding:0 20px 0 9px;font-size:12px}.select svg{right:5px}
+ kbd{display:none}
+ table,tbody{display:block}thead{display:none}
+ tbody tr{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;padding:15px 14px;position:relative;border-bottom:1px solid var(--line)}
+ tbody tr:last-child{border-bottom:1px solid var(--line)}
+ td,td:first-child,td:last-child{border:none;padding:0;width:auto}
+ td:first-child{font-size:12px;grid-row:1;align-self:start;margin-top:4px}
+ td:nth-child(2){grid-area:1/2/2/4;min-width:0;padding-right:19px}
+ td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6){display:none}
+ td:last-child{position:absolute;right:13px;top:19px}.badge,.hardware{font-size:11px;padding:2px 6px}
+ .task-open{width:100%;font-size:14px}.slug{font-size:10.5px}
+ .mobile-tags{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);flex-wrap:wrap;margin:9px 0 1px}
+ .pager{padding:10px 12px;flex-wrap:wrap}.pager small{font-size:11px}#pages{gap:3px}#pages button{width:25px;height:29px}
+ .rule-list{display:block}.rule-list article{padding:15px 19px}.rule-list article+article{border-left:0;border-top:1px solid var(--line)}
+ #rules{margin-top:32px}.rule-list b{float:left;line-height:25px;margin-right:9px}
+ .rule-list h3{font-size:15px;margin-top:0}
+ #content{padding:18px 19px 35px}.modal-top{padding:9px 17px}
+ #detail-title{font-size:22px}#foot{font-size:11px}.audit .row{padding:12px}
+}
+@media(min-width:761px){.mobile-tags{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#catalog">跳到题目目录</a>
+<header><div class="wrap bar">
+<a class="brand" href="#overview" aria-label="SFRW 首页"><span id="mark"></span>SFRW</a>
+<nav aria-label="主导航"><a href="#overview" class="current">进展总览</a><a href="#catalog">题目目录</a><a href="#rules">准入规则</a></nav>
+<button class="button" id="access"></button>
+</div></header>
+<main>
+<section id="overview" class="hero">
+<div class="wrap intro">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="hero-copy">
+<div class="eyebrow"><i></i> SIMULATE FROM REAL WORLD</div>
+<h1>真实世界仿真题库</h1>
+<p>从实测数据推断物理模型，用数值计算验证求解精度。</p>
+<div id="asof"></div>
+</div>
+</div>
+</section>
+<div class="wrap">
+<div id="stats" aria-label="进展概览"></div>
+<section id="catalog">
+<div class="row title"><div class="row"><h2>题目目录</h2><span id="count"></span></div><div class="actions"><button class="text-button" id="export"></button><button class="button primary" id="propose"></button></div></div>
+<div class="toolbar">
+<label class="search" for="search"><span id="magnify"></span><input id="search" type="search" autocomplete="off" aria-label="搜索题目" placeholder="搜索题名、编号或英文关键词"><kbd>/</kbd></label>
+<div class="filters">
+<label class="select"><select id="kind" aria-label="任务类型"><option value="">全部类型</option><option value="validation">实测验证</option><option value="verification">数值验证</option></select></label>
+<label class="select"><select id="device" aria-label="计算资源"><option value="">全部资源</option><option>CPU</option><option>GPU</option></select></label>
+<label class="select"><select id="filter" aria-label="进展筛选"><option value="">全部进展</option><option value="target">双档达标</option><option value="ceiling">触及硬上限</option><option value="proxy">轻量模型超标</option><option value="both">两档均超标</option><option value="basic">双档基础通过</option><option value="review">未达双目标</option><option value="partial">单档有记录</option><option value="unknown">未筛查</option><option value="screened">已有筛查</option><option value="passed">结构通过</option><option value="fix">结构待修复</option><option value="dual">双模式正例</option><option value="limited">限定复核</option><option value="approved">正式准入</option><option value="pending">尚未准入</option></select></label>
+<button class="text-button" id="clear" hidden>清除</button>
+</div>
+</div>
+<div class="table-box">
+<table>
+<thead><tr>
+<th><button id="sort">编号 <span>↑</span></button></th>
+<th>题目名称</th><th>任务类型</th><th>计算资源</th><th>难度筛查</th><th>准入状态</th><th aria-label="详情"></th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div id="blank" hidden><h3>没有符合条件的题目</h3><p id="reason"></p><button class="button" id="reset">显示全部题目</button></div>
+<div class="row pager"><small id="range" aria-live="polite"></small><div id="pages"></div></div>
+</div>
+</section>
+<section id="rules">
+<div class="row title"><h2>准入规则</h2><a class="text-button" id="handbook" target="_blank" rel="noopener noreferrer">成员指南</a></div>
+<div id="findings"></div>
+<div class="rule-list">
+<article><b>01</b><h3>提案与立项</h3><p>说明要支持的工程决策、实验来源或计算依据。维护者确认问题可核验，并在 GitHub 关闭已通过的提案。</p></article>
+<article><b>02</b><h3>实现与检查</h3><p>每次独立提交一道题。检查目录、示例、镜像、硬件声明及隔离设置。实测题与数值题分开核验。</p></article>
+<article><b>03</b><h3>证据与复核</h3><p>提交与题目版本绑定的证据。领域审查核对科学依据，技术审查核对实现、正反例和复现结果。</p></article>
+<article><b>04</b><h3>终审与准入</h3><p>两项审查均通过后，由独立终审人批准。仅已合并且能核验的记录计入准入。题目内容改变后需重新核验。</p></article>
+</div>
+<details><summary>如何理解难度筛查？</summary><p>实测题的两档目标分别是查表或简单机器学习得分低于 0.10、轻量物理模型得分低于 0.40。这里的“双档达标”取物理约束扣分前的分数。第一档最终得分达到 0.15 即触及硬上限。缺失记录不会按零分计入。数值题另查参考解、精度等级和基准用时。</p></details>
+<details><summary>收录、结构检查与准入有什么区别？</summary><p>收录表示题目已在本次目录快照中。结构检查核对静态文件和配置。正式准入还要核对数据权利、误差与对照、隔离和指定硬件的实跑证据。历史回放只在题目文件版本一致时展示。</p></details>
+</section>
+</div>
+</main>
+<footer><div class="wrap row"><strong>SFRW</strong><span id="foot"></span><a href="#overview">回到顶部 ↑</a></div></footer>
+<dialog id="drawer" aria-labelledby="detail-title"><div class="row modal-top"><span id="detail-no"></span><button class="icon-button" id="close" aria-label="关闭"></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用 JavaScript 浏览交互目录。</noscript>
+<template id="licenses">ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</template>
+<script type="application/json" id="icons">{"activity":"\u003cpath d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" /\u003e","arrow-right":"\u003cpath d=\"M5 12h14\" /\u003e  \u003cpath d=\"m12 5 7 7-7 7\" /\u003e","arrow-up":"\u003cpath d=\"m5 12 7-7 7 7\" /\u003e  \u003cpath d=\"M12 19V5\" /\u003e","arrow-up-right":"\u003cpath d=\"M7 7h10v10\" /\u003e  \u003cpath d=\"M7 17 17 7\" /\u003e","book-open":"\u003cpath d=\"M12 5v16\" /\u003e  \u003cpath d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /\u003e","bookmark":"\u003cpath d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" /\u003e","boxes":"\u003cpath d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z\" /\u003e  \u003cpath d=\"m7 16.5-4.74-2.85\" /\u003e  \u003cpath d=\"m7 16.5 5-3\" /\u003e  \u003cpath d=\"M7 16.5v5.17\" /\u003e  \u003cpath d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z\" /\u003e  \u003cpath d=\"m17 16.5-5-3\" /\u003e  \u003cpath d=\"m17 16.5 4.74-2.85\" /\u003e  \u003cpath d=\"M17 16.5v5.17\" /\u003e  \u003cpath d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z\" /\u003e  \u003cpath d=\"M12 8 7.26 5.15\" /\u003e  \u003cpath d=\"m12 8 4.74-2.85\" /\u003e  \u003cpath d=\"M12 13.5V8\" /\u003e","chart-no-axes-combined":"\u003cpath d=\"M12 16v5\" /\u003e  \u003cpath d=\"M16 14.639V21\" /\u003e  \u003cpath d=\"M20 10.656V21\" /\u003e  \u003cpath d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\" /\u003e  \u003cpath d=\"M4 18.463V21\" /\u003e  \u003cpath d=\"M8 14.656V21\" /\u003e","check":"\u003cpath d=\"M20 6 9 17l-5-5\" /\u003e","chevron-down":"\u003cpath d=\"m6 9 6 6 6-6\" /\u003e","chevron-left":"\u003cpath d=\"m15 18-6-6 6-6\" /\u003e","chevron-right":"\u003cpath d=\"m9 18 6-6-6-6\" /\u003e","circle-alert":"\u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /\u003e  \u003cline x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" /\u003e  \u003cline x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" /\u003e","circle-check":"\u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /\u003e  \u003cpath d=\"m16 9-5.5 5.5L8 12\" /\u003e","circle-help":"\u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /\u003e  \u003cpath d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /\u003e  \u003cpath d=\"M12 17h.01\" /\u003e","clipboard-check":"\u003crect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /\u003e  \u003cpath d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /\u003e  \u003cpath d=\"m9 14 2 2 4-4\" /\u003e","clock-3":"\u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /\u003e  \u003cpath d=\"M12 6v6h4\" /\u003e","copy":"\u003crect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /\u003e  \u003cpath d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" /\u003e","cpu":"\u003cpath d=\"M12 20v2\" /\u003e  \u003cpath d=\"M12 2v2\" /\u003e  \u003cpath d=\"M17 20v2\" /\u003e  \u003cpath d=\"M17 2v2\" /\u003e  \u003cpath d=\"M2 12h2\" /\u003e  \u003cpath d=\"M2 17h2\" /\u003e  \u003cpath d=\"M2 7h2\" /\u003e  \u003cpath d=\"M20 12h2\" /\u003e  \u003cpath d=\"M20 17h2\" /\u003e  \u003cpath d=\"M20 7h2\" /\u003e  \u003cpath d=\"M7 20v2\" /\u003e  \u003cpath d=\"M7 2v2\" /\u003e  \u003crect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" /\u003e  \u003crect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\" /\u003e","download":"\u003cpath d=\"M12 15V3\" /\u003e  \u003cpath d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /\u003e  \u003cpath d=\"m7 10 5 5 5-5\" /\u003e","external-link":"\u003cpath d=\"M15 3h6v6\" /\u003e  \u003cpath d=\"M10 14 21 3\" /\u003e  \u003cpath d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" /\u003e","file-text":"\u003cpath d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /\u003e  \u003cpath d=\"M14 2v5a1 1 0 0 0 1 1h5\" /\u003e  \u003cpath d=\"M10 9H8\" /\u003e  \u003cpath d=\"M16 13H8\" /\u003e  \u003cpath d=\"M16 17H8\" /\u003e","flask-conical":"\u003cpath d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\" /\u003e  \u003cpath d=\"M6.453 15h11.094\" /\u003e  \u003cpath d=\"M8.5 2h7\" /\u003e","gauge":"\u003cpath d=\"m12 14 4-4\" /\u003e  \u003cpath d=\"M3.34 19a10 10 0 1 1 17.32 0\" /\u003e","git-pull-request":"\u003ccircle cx=\"18\" cy=\"18\" r=\"3\" /\u003e  \u003ccircle cx=\"6\" cy=\"6\" r=\"3\" /\u003e  \u003cpath d=\"M13 6h3a2 2 0 0 1 2 2v7\" /\u003e  \u003cline x1=\"6\" x2=\"6\" y1=\"9\" y2=\"21\" /\u003e","layers":"\u003cpath d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /\u003e  \u003cpath d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /\u003e  \u003cpath d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" /\u003e","link-2":"\u003cpath d=\"M9 17H7A5 5 0 0 1 7 7h2\" /\u003e  \u003cpath d=\"M15 7h2a5 5 0 1 1 0 10h-2\" /\u003e  \u003cline x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\" /\u003e","list-checks":"\u003cpath d=\"M13 5h8\" /\u003e  \u003cpath d=\"M13 12h8\" /\u003e  \u003cpath d=\"M13 19h8\" /\u003e  \u003cpath d=\"m3 17 2 2 4-4\" /\u003e  \u003cpath d=\"m3 7 2 2 4-4\" /\u003e","list-filter":"\u003cpath d=\"M2 5h20\" /\u003e  \u003cpath d=\"M6 12h12\" /\u003e  \u003cpath d=\"M9 19h6\" /\u003e","lock-keyhole":"\u003ccircle cx=\"12\" cy=\"16\" r=\"1\" /\u003e  \u003crect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\" /\u003e  \u003cpath d=\"M7 10V7a5 5 0 0 1 10 0v3\" /\u003e","menu":"\u003cpath d=\"M4 5h16\" /\u003e  \u003cpath d=\"M4 12h16\" /\u003e  \u003cpath d=\"M4 19h16\" /\u003e","panel-right-open":"\u003crect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /\u003e  \u003cpath d=\"M15 3v18\" /\u003e  \u003cpath d=\"m10 15-3-3 3-3\" /\u003e","plus":"\u003cpath d=\"M5 12h14\" /\u003e  \u003cpath d=\"M12 5v14\" /\u003e","rotate-ccw":"\u003cpath d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /\u003e  \u003cpath d=\"M3 3v5h5\" /\u003e","scan-line":"\u003cpath d=\"M3 7V5a2 2 0 0 1 2-2h2\" /\u003e  \u003cpath d=\"M17 3h2a2 2 0 0 1 2 2v2\" /\u003e  \u003cpath d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /\u003e  \u003cpath d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /\u003e  \u003cpath d=\"M7 12h10\" /\u003e","search":"\u003cpath d=\"m21 21-4.34-4.34\" /\u003e  \u003ccircle cx=\"11\" cy=\"11\" r=\"8\" /\u003e","shield-check":"\u003cpath d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /\u003e  \u003cpath d=\"m9 12 2 2 4-4\" /\u003e","target":"\u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /\u003e  \u003ccircle cx=\"12\" cy=\"12\" r=\"6\" /\u003e  \u003ccircle cx=\"12\" cy=\"12\" r=\"2\" /\u003e","x":"\u003cpath d=\"M18 6 6 18\" /\u003e  \u003cpath d=\"m6 6 12 12\" /\u003e"}</script>
+<script type="application/json" id="snapshot">{"tasks":[{"id":1,"slug":"additive-part-distortion-measured","title":"增材制造零件变形","kind":"validation","resource":"CPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":2,"slug":"aeroacoustic-hot-jet-measured","title":"高温射流气动噪声","kind":"validation","resource":"GPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":3,"slug":"airfoil-dynamic-stall-measured","title":"翼型动态失速","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":4,"slug":"alloy-phase-equilibria-calphad-measured","title":"合金相平衡","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":5,"slug":"am-cyclic-fatigue-lcf-measured","title":"增材金属低周疲劳","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":6,"slug":"ammonia-flame-extinction-measured","title":"氨火焰熄灭","kind":"validation","resource":"CPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":7,"slug":"atmospheric-plume-dispersion-measured","title":"大气羽流扩散","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":8,"slug":"battery-thermal-runaway-measured","title":"电池热失控","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":9,"slug":"binary-droplet-evaporation-measured","title":"二元液滴蒸发","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":10,"slug":"biologics-pbpk-extreme","title":"药代动力学数值求解","kind":"verification","resource":"CPU","screen":"unknown","package":false,"approved":false,"coverage":"limited","proxy_limit":null},{"id":11,"slug":"bioreactor-scaleup-measured","title":"生物反应器放大","kind":"validation","resource":"GPU","screen":"unknown","package":false,"approved":false,"coverage":"limited","proxy_limit":null},{"id":12,"slug":"boiling-twophase-lwr-measured","title":"轻水堆沸腾两相流","kind":"validation","resource":"GPU","screen":"unknown","package":true,"approved":false,"coverage":"dual","proxy_limit":null},{"id":13,"slug":"bolted-joint-nonlinear-vibration-measured","title":"螺栓连接非线性振动","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":14,"slug":"building-energy-twin-houses-measured","title":"双屋建筑能耗","kind":"validation","resource":"CPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":15,"slug":"cardiac-drug-ecg-cipa-measured","title":"心电响应预测","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":16,"slug":"catchment-hydrology-camels-measured","title":"流域水文","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":17,"slug":"cmos-ring-oscillator-temp-measured","title":"低温 CMOS 延迟与供电选择","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":18,"slug":"co2-storage-fluidflower-measured","title":"地质封存多相流","kind":"validation","resource":"GPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":19,"slug":"co2-vessel-flash-depressurization-measured","title":"压力容器闪蒸降压","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":20,"slug":"coastal-storm-surge-measured","title":"沿岸风暴潮","kind":"validation","resource":"GPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":21,"slug":"coastal-wave-overtopping-measured","title":"越浪与波浪载荷","kind":"validation","resource":"GPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":22,"slug":"cold-formed-steel-hss-cyclic-measured","title":"结构钢试片循环加载","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":23,"slug":"combustor-flame-extinction-measured","title":"甲烷射流火焰温度与组分","kind":"validation","resource":"GPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":24,"slug":"compartment-vent-fire-flow-measured","title":"舱室火灾通风","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":25,"slug":"complex-terrain-wind-measured","title":"复杂地形风场","kind":"validation","resource":"GPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":26,"slug":"composite-guided-wave-measured","title":"复合材料导波","kind":"validation","resource":"GPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":27,"slug":"compressor-map-measured","title":"压气机特性图","kind":"validation","resource":"GPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":28,"slug":"cryogenic-pool-boiling-gravity-measured","title":"变重力低温池沸腾","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":29,"slug":"debris-flow-flume-runout-measured","title":"泥石流水槽运移","kind":"validation","resource":"CPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":30,"slug":"digital-rock-multiphase-measured","title":"数字岩心多相流","kind":"validation","resource":"GPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":31,"slug":"distributed-propulsion-aeroacoustics-measured","title":"分布式推进气动声学","kind":"validation","resource":"GPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":32,"slug":"ductile-fracture-steel-measured","title":"钢材延性断裂","kind":"validation","resource":"GPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":33,"slug":"elastomer-biaxial-fracture-measured","title":"弹性体双轴断裂","kind":"validation","resource":"GPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":34,"slug":"enclosure-fire-macfp-measured","title":"围护空间火灾","kind":"validation","resource":"GPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":35,"slug":"fda-blood-nozzle-flow-measured","title":"血流喷管","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":36,"slug":"fiber-orientation","title":"纤维取向","kind":"verification","resource":"CPU","screen":"unknown","package":false,"approved":false,"coverage":"dual","proxy_limit":null},{"id":37,"slug":"flexible-wing-flutter-measured","title":"柔性翼颤振","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":38,"slug":"floating-wind-turbine-measured","title":"漂浮式风机","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":39,"slug":"fluidized-bed-riser-measured","title":"流化床提升管","kind":"validation","resource":"GPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":40,"slug":"freeway-stop-and-go-waves-measured","title":"高速公路走停波","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":41,"slug":"geomagnetic-grid-gic-measured","title":"地磁感应电流","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":42,"slug":"geothermal-fractured-reservoir-measured","title":"地热裂隙储层","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":43,"slug":"high-lift-stall-measured","title":"高升力构型失速","kind":"validation","resource":"GPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":44,"slug":"high-pressure-fluid-thermoml-measured","title":"高压流体热物性","kind":"validation","resource":"GPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":45,"slug":"hybrid-cooling-plant-measured","title":"混合冷却系统","kind":"validation","resource":"CPU","screen":"partial","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":46,"slug":"hydration-free-energy-measured","title":"水合自由能","kind":"validation","resource":"CPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":47,"slug":"hypersonic-swbli-aerothermal-measured","title":"激波与边界层干扰","kind":"validation","resource":"GPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":48,"slug":"hyperspectral-xray-ct-measured","title":"高光谱 X 射线断层成像","kind":"validation","resource":"CPU","screen":"partial","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":49,"slug":"journal-bearing-tehl-measured","title":"滑动轴承热弹流润滑","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":50,"slug":"knee-joint-mechanics-measured","title":"膝关节力学","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":51,"slug":"liion-silicon-graphite-aging-measured","title":"硅石墨电池老化","kind":"validation","resource":"CPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":52,"slug":"lpbf-melt-pool-ambench-measured","title":"裸合金板激光熔池","kind":"validation","resource":"GPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":53,"slug":"lunar-regolith-thermal-measured","title":"月壤热响应","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":54,"slug":"material-pyrolysis-macfp-measured","title":"材料热解","kind":"validation","resource":"CPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":55,"slug":"metasurface-anomalous-reflection-measured","title":"超表面异常反射","kind":"validation","resource":"GPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":56,"slug":"modal-completeness-extreme","title":"整体叶盘模态完备性","kind":"verification","resource":"CPU","screen":"unknown","package":false,"approved":false,"coverage":"dual","proxy_limit":null},{"id":57,"slug":"mosfet-device-iv-scaling-measured","title":"MOSFET 电流电压缩放","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":58,"slug":"multiphase-bubbly-pipe-flow-measured","title":"管内气泡流","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":59,"slug":"multiphase-equilibrium","title":"多相平衡","kind":"validation","resource":"CPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":60,"slug":"nearshore-beach-morphodynamics-measured","title":"近岸海滩地形演变","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":61,"slug":"nonlinear-circuit-extreme","title":"非线性电路","kind":"verification","resource":"CPU","screen":"unknown","package":false,"approved":false,"coverage":"dual","proxy_limit":null},{"id":62,"slug":"ocean-surface-drift-measured","title":"海面漂移","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":63,"slug":"offshore-cylinder-wave-forces-measured","title":"海上圆柱波浪力","kind":"validation","resource":"CPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":64,"slug":"orbit-determination","title":"轨道确定与近遇","kind":"verification","resource":"GPU","screen":"unknown","package":true,"approved":false,"coverage":"reviewed","proxy_limit":null},{"id":65,"slug":"pem-fuelcell-stack-measured","title":"质子交换膜燃料电池堆","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":66,"slug":"power-magnetics-coreloss-measured","title":"功率磁芯损耗","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":67,"slug":"process-dynamics-extreme","title":"流程动态仿真","kind":"verification","resource":"CPU","screen":"unknown","package":false,"approved":false,"coverage":"dual","proxy_limit":null},{"id":68,"slug":"pulsed-townsend-electron-swarm-measured","title":"脉冲汤森电子输运","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":69,"slug":"pwr-core-reload-verification","title":"压水堆换料验证","kind":"verification","resource":"CPU","screen":"unknown","package":true,"approved":false,"coverage":"limited","proxy_limit":null},{"id":70,"slug":"radar-scattering-penetrable-measured","title":"可穿透目标电磁散射","kind":"validation","resource":"GPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":71,"slug":"reactive-transport","title":"反应输运","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":72,"slug":"rigid-body-contact-dynamics-measured","title":"刚体接触动力学","kind":"validation","resource":"CPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":73,"slug":"room-acoustics-diffraction-measured","title":"室内声绕射","kind":"validation","resource":"GPU","screen":"unknown","package":true,"approved":false,"coverage":"dual","proxy_limit":null},{"id":74,"slug":"rotary-blood-pump-fda-measured","title":"旋转血泵","kind":"validation","resource":"GPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":75,"slug":"seismic-adjoint-extreme","title":"地震波离散伴随","kind":"verification","resource":"CPU","screen":"unknown","package":false,"approved":false,"coverage":"dual","proxy_limit":null},{"id":76,"slug":"seismic-rc-building-measured","title":"钢筋混凝土建筑抗震","kind":"validation","resource":"CPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":77,"slug":"sheet-metal-stamping-measured","title":"薄板冲压","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":78,"slug":"shock-tube-ignition-kinetics-measured","title":"激波管点火时延","kind":"validation","resource":"CPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":79,"slug":"silicon-photonic-circuits-measured","title":"硅光电路","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":80,"slug":"sloshing-tank-impact-measured","title":"液舱晃荡冲击","kind":"validation","resource":"GPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":81,"slug":"soil-liquefaction-leap-measured","title":"土体液化","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":82,"slug":"solid-oxide-cell-electrochem-measured","title":"固体氧化物电池电化学","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":83,"slug":"space-radiation-shielding-measured","title":"空间辐射屏蔽","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":84,"slug":"spray-combustion-ecn-measured","title":"喷雾燃烧","kind":"validation","resource":"GPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":85,"slug":"steam-injection-subsurface-measured","title":"砂柱注汽传热","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":86,"slug":"superalloy-single-crystal-creep-measured","title":"单晶高温合金蠕变","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":87,"slug":"superconducting-qec-leakage-measured","title":"超导量子纠错泄漏","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":88,"slug":"tcad-breakdown","title":"功率器件击穿","kind":"verification","resource":"CPU","screen":"unknown","package":false,"approved":false,"coverage":"dual","proxy_limit":null},{"id":89,"slug":"thermosphere-satellite-drag-measured","title":"热层中性大气密度预测","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":90,"slug":"timber-frame-seismic-measured","title":"木框架抗震","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":91,"slug":"tokamak-discharge-mast-measured","title":"托卡马克放电","kind":"validation","resource":"CPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":92,"slug":"transcranial-ultrasound","title":"经颅超声","kind":"verification","resource":"GPU","screen":"unknown","package":true,"approved":false,"coverage":"reviewed","proxy_limit":null},{"id":93,"slug":"transonic-buffet-measured","title":"跨声速抖振","kind":"validation","resource":"GPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":94,"slug":"transonic-rans","title":"跨声速翼型流动","kind":"validation","resource":"CPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":95,"slug":"tsunami-harbor-currents-measured","title":"海啸港池流场","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":96,"slug":"tunnel-fire-ventilation-measured","title":"隧道火灾通风","kind":"validation","resource":"GPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":97,"slug":"turbine-film-cooling-measured","title":"涡轮气膜冷却","kind":"validation","resource":"GPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":98,"slug":"turbulent-separated-flow-measured","title":"湍流分离流动","kind":"validation","resource":"GPU","screen":"ceiling","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":99,"slug":"urban-drainage-flooding-measured","title":"街区洪水波传播","kind":"validation","resource":"CPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":100,"slug":"uwb-tunnel-radio-propagation-measured","title":"隧道超宽带传播","kind":"validation","resource":"GPU","screen":"partial","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":101,"slug":"vapor-injection-heatpump-measured","title":"补气增焓热泵","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":false},{"id":102,"slug":"vehicle-crash-measured","title":"整车碰撞","kind":"validation","resource":"CPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":103,"slug":"vented-gas-deflagration-measured","title":"泄压空间载荷","kind":"validation","resource":"CPU","screen":"unknown","package":true,"approved":false,"coverage":"limited","proxy_limit":null},{"id":104,"slug":"wildland-fire-spread-measured","title":"野外火蔓延","kind":"validation","resource":"CPU","screen":"unknown","package":true,"approved":false,"coverage":"limited","proxy_limit":null},{"id":105,"slug":"wind-farm-wake-control-measured","title":"风电场尾流控制","kind":"validation","resource":"GPU","screen":"review","package":true,"approved":false,"coverage":"dual","proxy_limit":true},{"id":106,"slug":"wind-turbine-rotor-aero-measured","title":"风机叶轮气动","kind":"validation","resource":"GPU","screen":"target","package":true,"approved":false,"coverage":"dual","proxy_limit":false}],"member":false,"repo":"andylizf/simulate-from-real-world","branch":"1565a9ea0b6d32d967805510c5d5208a5a47cdad","date":"2026-12-29","verified":true,"pending":false}</script>
+<script>"use strict";
+const $ = id => document.getElementById(id);
+const db = JSON.parse($("snapshot").textContent);
+const icons = JSON.parse($("icons").textContent);
+const repo = `https://github.com/${db.repo}`;
+const source = `${repo}/blob/${db.branch}`;
+const directory = `${repo}/tree/${db.branch}`;
+const types = {validation:"实测验证", verification:"数值验证"};
+const screens = {target:"双档达标", ceiling:"触及硬上限", review:"未达双目标", unknown:"未筛查",partial:"单档有记录"};
+const each = 12;
+const rows = db.tasks;
+const short = r => r.id ? String(r.id).padStart(3,"0") : "NEW";
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"}[m]));
+const icon = k => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[k]}</svg>`;
+const tag = (label,cls="") => `<span class="badge ${cls}">${esc(label)}</span>`;
+const button = (href,label,primary=false) => `<a target="_blank" rel="noopener noreferrer" class="button${primary?' primary':''}" href="${esc(href)}">${esc(label)} ${icon("arrow-up-right")}</a>`;
+const section = (label,info,badge) => `<div class="row"><div><strong>${esc(label)}</strong><small>${esc(info)}</small></div>${badge}</div>`;
+function announcement(text){
+  const box = $("toast");
+  box.textContent = text;
+  box.hidden=false;
+  clearTimeout(announcement.timer);
+  announcement.timer=setTimeout(()=>box.hidden=true,2600);
+}
+function mesh(){
+  const el=$("field"), c=el.getContext("2d");
+  const w=el.clientWidth,h=el.clientHeight,d=Math.min(2,devicePixelRatio||1);
+  el.width=w*d; el.height=h*d;
+  c.scale(w*d/820,h*d/288);
+  c.lineWidth=.55;
+  c.strokeStyle="rgba(146,213,213,.12)";
+  c.beginPath();
+  for(let x=0;x<=820;x+=28){c.moveTo(x,0);c.lineTo(x,288)}
+  for(let y=4;y<=288;y+=28){c.moveTo(0,y);c.lineTo(820,y)}
+  c.stroke();
+  for(let x=28;x<820;x+=112)for(let y=32;y<=280;y+=84){
+    c.strokeStyle="rgba(157,230,223,.3)";
+    c.beginPath(); c.moveTo(x-3,y);c.lineTo(x+3,y);c.moveTo(x,y-3);c.lineTo(x,y+3);c.stroke();
+  }
+  // Orthographic wire mesh of a travelling interference pattern.
+  function project(u,v){
+    const crest=Math.exp(-((u-.52-v*.17)**2/.034+(v-.4)**2/.208));
+    const wave=19*Math.sin(u*10.8+v*4.2)+15*Math.cos(u*8-v*4);
+    const z=124*crest+wave+32*Math.sin(5*u-7*v)*Math.pow(u,1.7);
+    return [17+u*710+v*148,117+v*127-u*33-z];
+  }
+  for(let k=0;k<72;k++){
+    const v=k/72;
+    c.beginPath();
+    for(let j=0;j<=114;j++)c.lineTo(...project(j/114,v));
+    for(let j=114;j>=0;j--)c.lineTo(...project(j/114,v+1/72));
+    c.closePath();c.fillStyle="#0b3444";c.fill();
+    c.beginPath();
+    for(let j=0;j<=114;j++)c.lineTo(...project(j/114,v));
+    c.strokeStyle=k%6===0?"#51dbca":"rgba(88,210,207,.58)";c.lineWidth=k%6===0?1:.65;c.stroke();
+    c.beginPath();
+    for(let j=0;j<=114;j++){c.moveTo(...project(j/114,v)); c.lineTo(...project(j/114,v+1/72))}
+    c.lineWidth=.6;c.strokeStyle="rgba(110,205,223,.43)";c.stroke();
+  }
+  for(const [u,v] of [[.29,.45],[.57,.40],[.79,.67]]){
+    const [x,y]=project(u,v);
+    c.beginPath();c.arc(x,y,3,0,7);c.fillStyle="#dcfff5";c.fill();
+    c.beginPath();c.arc(x,y,7,0,7);c.strokeStyle="#87f1d2";c.lineWidth=1;c.stroke();
+  }
+}
+let selection=[],page=1,ascending=true;
+const controls=["search","kind","device","filter"];
+const filtered = (r,f) => {
+  switch(f){
+    case "":return true;
+    case "passed":return r.package;
+    case "proxy":return r.proxy_limit===true;
+    case "both":return r.screen==="ceiling"&&r.proxy_limit===true;
+    case "basic":return ["target","review"].includes(r.screen)&&r.proxy_limit===false;
+    case "fix":return !r.package;
+    case "screened":return r.screen!=="unknown";
+    case "limited":case "dual":return r.coverage===f;
+    case "approved":return r.approved;
+    case "pending":return !r.approved;
+    case "unknown":return r.kind==="validation"&&r.screen==="unknown";
+    default:return r.screen===f;
+  }
+};
+const screenLabel = r => r.kind==="verification" ? "不适用" : screens[r.screen];
+const screenTag = r => tag(screenLabel(r),r.screen);
+const stageLabel = r => r.approved?"已准入":!r.package?"结构待修复":"尚未准入";
+const stageTag = r => tag(stageLabel(r),r.approved?"pass":!r.package?"fail":"pending");
+const deviceTag = r => `<span class="hardware ${r.resource.toLowerCase()}">${r.resource}</span>`;
+function stats(){
+  const n=f=>rows.filter(r=>filtered(r,f)).length, total=rows.length;
+  const countLink=f=>`<button data-filter="${f}">${n(f)} 道</button>`;
+  $("findings").innerHTML=`已有 ${countLink("screened")} 实测题接受难度筛查，其中 ${countLink("ceiling")} 的第一档最终得分达到 0.15，${countLink("proxy")} 的轻量物理模型得分达到 0.40，${countLink("both")} 同时触及两项。两档最终分数均低于这两条线的有 ${countLink("basic")}，扣分前就达到更严格双目标的有 ${countLink("target")}。`;
+  $("findings").onclick=e=>{const el=e.target.closest("button");if(el){clearAll(el.dataset.filter);$("catalog").scrollIntoView()}};
+  const cpu=rows.filter(r=>r.resource==="CPU").length;
+  const items=[
+    ["","layers","题库收录",total,"",`${cpu} CPU · ${total-cpu} GPU`],
+    ["passed","list-checks","结构检查通过",n("passed"),total,`${n("fix")} 道待修复`],
+    ["screened","activity","难度筛查",n("screened"),rows.filter(r=>r.kind==="validation").length,`含 ${n("partial")} 道单档记录`],
+    ["target","target","双档达标",n("target"),n("screened"),"扣分前均低于目标值"],
+    ["approved","shield-check","正式准入",n("approved"),total,db.pending&&!db.verified?"尚未核验线上审批":"需完成独立终审"],
+  ];
+  $("stats").innerHTML=items.map(([f,k,t,v,d,h])=>`<button class="stat" data-filter="${f}"><span>${icon(k)}${t}</span><strong>${v}${d?`<em>/ ${d}</em>`:""}</strong><small>${h}</small></button>`).join("");
+}
+function table(){
+  $("count").textContent=selection.length;
+  const max=Math.max(1,Math.ceil(selection.length/each));
+  page=Math.min(Math.max(1,page),max);
+  const first=(page-1)*each, subset=selection.slice(first,first+each);
+  $("rows").innerHTML=subset.map(r=>`<tr data-slug="${r.slug}">
+    <td>${short(r)}</td><td><button class="task-open" aria-label="查看 ${esc(r.title)}"><strong>${esc(r.title)}</strong><span class="slug">${r.slug}</span></button>
+    <div class="mobile-tags">${types[r.kind]}${deviceTag(r)}${screenTag(r)}${stageTag(r)}</div></td>
+    <td>${types[r.kind]}</td><td>${deviceTag(r)}</td><td>${screenTag(r)}</td><td>${stageTag(r)}</td><td>${icon("chevron-right")}</td>
+  </tr>`).join("");
+  $("blank").hidden=!!subset.length;
+  $("export").disabled=!subset.length;
+  $("reason").textContent=$("filter").value==="approved"&&!rows.some(r=>r.approved)?"本次快照暂无可核验的正式准入记录。":"请更换关键词或清除筛选条件。";
+  $("range").textContent=selection.length?`第 ${first+1}–${first+subset.length} 项，共 ${selection.length} 项`:"共 0 项";
+  function jump(i,label,aria){
+    return `<button aria-label="${aria}" data-page="${i}" ${i===page?'aria-current="page"':""} ${i<1||i>max?"disabled":""}>${label}</button>`;
+  }
+  let controls=jump(page-1,icon("chevron-left"),"上一页");
+  for(let i=1;i<=max;i++){
+    if(i===1||i===max||Math.abs(page-i)<2) controls+=jump(i,i,`第 ${i} 页`);
+    else if(i===page-2||i===page+2)controls+="<span>…</span>";
+  }
+  $("pages").innerHTML=subset.length?controls+jump(page+1,icon("chevron-right"),"下一页"):"";
+}
+function apply(){
+  const q=$("search").value.trim().toLowerCase(),kind=$("kind").value,device=$("device").value,f=$("filter").value;
+  selection=rows.filter(r=>{
+    const keywords=[short(r),r.id,r.title,r.slug,r.slug.replaceAll("-"," "),r.resource,types[r.kind],db.member?r.brief:""].join(" ").toLowerCase();
+    return (!kind||kind===r.kind)&&(!device||device===r.resource)&&filtered(r,f)&&q.split(/\s+/).every(term=>keywords.includes(term));
+  });
+  if(!ascending)selection.reverse();
+  document.querySelectorAll("select").forEach(x=>x.classList.toggle("picked",!!x.value));
+  document.querySelectorAll(".stat").forEach(x=>x.classList.toggle("active",!!f&&x.dataset.filter===f));
+  $("clear").hidden=!q&&!kind&&!device&&!f;
+  page=1;table();
+}
+function clearAll(filter=""){
+  controls.forEach(id=>$(id).value="");
+  $("filter").value=filter;apply();
+}
+function csv(){
+  const quote=v=>`"${String(v).replaceAll('"','""').replace(/^[=+\-@\t\r]/,"'$&")}"`;
+  const data=[["编号","题名","目录","类型","资源","筛查","准入"],...selection.map(r=>[short(r),r.title,r.slug,types[r.kind],r.resource,screenLabel(r),stageLabel(r)])];
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+data.map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+  a.download=`sfrw-${db.date}-${selection.length}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  announcement(`已导出 ${selection.length} 道题的目录`);
+}
+const modal=$("drawer");
+function present(label,markup){
+  $("detail-no").textContent=label;
+  $("content").innerHTML=markup;
+  if(!modal.open)modal.showModal();
+  modal.scrollTop=0;
+  $("close").focus({preventScroll:true});
+}
+function close(){
+  if(modal.open)modal.close();
+  if(location.hash.startsWith("#task/")) history.replaceState(null,"","#catalog");
+}
+function accessLinks(r){
+  return `<div class="links">${button(`${source}/tasks/${r.slug}/instruction.md`,"GitHub 查看题面",true)}${button(`${directory}/tasks/${r.slug}/environment/examples`,"浏览示例")}${button(`${repo}/pulls?q=${encodeURIComponent(`is:pr ${r.slug}`)}`,"查看审核")}</div>`;
+}
+function workroom(){
+  present("SFRW  /  GITHUB",`<h2 id="detail-title">成员工作区</h2><p>使用有源仓库权限的 GitHub 账号。未获授权的访问可能显示 404。</p>
+    <div class="notice"><strong>查看完整题面</strong><p>选择目录中的题目即可前往 GitHub 阅读。要在单页内浏览全部题面，在最新工作流的 Artifacts 下载 members，解压并打开 members.html。</p>
+    <div class="links">${button(`${repo}/actions/workflows/library.yml`,"打开成员版构建",true)}${button(`${directory}/tasks`,"题库源码")}</div></div>
+    <h3>提交与审核</h3>
+    <p>每个提案、修复和准入申请都在私有仓库留痕。讨论、批准与合并由 GitHub 管理。</p>
+    <div class="links">${button(`${repo}/issues/new?template=proposal.yml`,"新建提案")}${button(`${repo}/issues`,"问题列表")}${button(`${repo}/pulls`,"审核队列")}${button(`${source}/docs/standards/admission.md`,"准入指南")}</div>`);
+}
+function propose(){
+  present("SFRW  /  PROPOSAL",`<h2 id="detail-title">提交新题提案</h2><p>提案由私有仓库成员提交。打开 GitHub 后填写并确认，当前页面不会代发任何内容。</p>
+    <div class="audit">${section("工程问题","描述使用场景、要支持的决策和可量化的误差。","")}${section("数据与参考依据","说明测量数据、再分发权限，或数值参考解与误差界。","")}${section("验收设计","列出拟采用的正反例、硬件和时限，说明如何识别投机解。","")}</div>
+    ${button(`${repo}/issues/new?template=proposal.yml`,"在 GitHub 填写提案",true)}`);
+}
+function detail(r){
+  const tested=r.kind==="validation";
+  const screenHint={
+    target:"两种代表方法在物理约束扣分前均低于建议目标。仍需核查数据和完整验收证据。",
+    ceiling:"第一档最终得分达到或超过 0.15。应复核数据切分和简单方法能利用的信息。",
+    review:"两档有记录，至少一项未达到扣分前的建议目标。",
+    partial:"目前仅有一档可用的筛查记录。",
+    unknown:"此版本暂无可引用的难度筛查记录。",
+  };
+  const coverage={dual:"统一 CPU 环境双模式均有正例。完整隔离检查及实际硬件验收需单独核实。",reviewed:"已做整题复核，尚未确认双模式正例。",limited:"仅完成限定范围的复核。",unknown:"当前版本暂无可引用的历史记录。"};
+  const summary=`<h2 id="detail-title">${esc(r.title)}</h2><span class="slug">${r.slug}</span><div class="tags">${tag(types[r.kind])}${deviceTag(r)}${stageTag(r)}</div>`;
+  const audits=`<h3>准入进度</h3><div class="audit">
+    ${section("结构检查",r.package?"必要文件、基础配置和适用的静态检查通过。":"基础文件或配置有未通过项，需在源码中复核。",tag(r.package?"已通过":"待修复",r.package?"pass":"fail"))}
+    ${section(tested?"难度筛查":"数值基准",tested?screenHint[r.screen]+(r.proxy_limit?" 轻量物理模型达到 0.40 建议线。":""):"逐项审查参考解、误差界、精度等级和基准时间。",screenTag(r))}
+    ${section("复现记录",coverage[r.coverage],tag(r.coverage==="dual"?"双模式正例":r.coverage==="limited"?"限定复核":"待核验",r.coverage==="dual"?"pass":""))}
+    ${section("正式准入",r.approved?"当前版本的审批记录已核验。":"尚无此版本可核验的完整准入记录。",tag(r.approved?"已通过":"未确认",r.approved?"pass":"pending"))}
+    </div>`;
+  const info=db.member?memberContent(r):`<div class="notice"><strong>${icon("lock-keyhole")} 完整题面仅对仓库成员开放</strong><p>在 GitHub 登录后查看题目和示例。公开目录不包含题面原文、解答或私有测试。</p>${accessLinks(r)}</div>`;
+  present(`TASK   /   ${short(r)}`,summary+info+audits+`<div class="links"><button class="button" id="share">${icon("link-2")} 复制题目链接</button><button class="text-button" id="rules-link">查看准入规则 ${icon("arrow-right")}</button></div>`);
+  $("rules-link").onclick=()=>{close();location.hash="rules"};
+  $("share").onclick=async e=>{
+    const link=db.member?`https://qfoi.github.io/sfrw/#task/${r.slug}`:location.href;
+    try{await navigator.clipboard.writeText(link);$("share").textContent="已复制链接"}catch{window.prompt("复制链接",link)}
+  };
+  if(db.member)bindMember(r);
+}
+function route(){
+  const hash=location.hash;
+  if(hash.startsWith("#task/")){
+    const r=rows.find(x=>x.slug===hash.slice(6));
+    if(r){detail(r);return}
+  }
+  if(modal.open)modal.close();
+  if(["#catalog","#rules","#overview"].includes(hash))$(hash.slice(1)).scrollIntoView();
+}
+function boot(){
+  document.title=`${db.member?"成员版 · ":""}真实世界仿真题库 · SFRW`;
+  $("mark").innerHTML=icon("activity");
+  $("asof").innerHTML=icon("clock-3")+` 候选题库快照 ${esc(db.date)} UTC${db.member?"　成员版":""}`;
+  $("access").innerHTML=icon("lock-keyhole")+"成员工作区"+icon("arrow-up-right");
+  $("access").onclick=workroom;
+  $("export").innerHTML=icon("download")+"导出 CSV";$("export").onclick=csv;
+  $("propose").innerHTML=icon("plus")+"新建提案";$("propose").onclick=propose;
+  $("magnify").innerHTML=icon("search");
+  $("handbook").href=`${source}/docs/standards/admission.md`;
+  $("handbook").innerHTML+=icon("arrow-up-right");
+  $("foot").textContent=db.member?"内部成员版 · 请勿公开分发":"公开进展快照 · 题面与审核限仓库成员";
+  document.querySelectorAll(".select").forEach(s=>s.insertAdjacentHTML("beforeend",icon("chevron-down")));
+  $("close").innerHTML=icon("x");$("close").onclick=close;
+  modal.oncancel=e=>{e.preventDefault();close()};
+  modal.onclick=e=>{if(e.target===modal && e.clientX<modal.getBoundingClientRect().left)close()};
+  $("clear").onclick=$("reset").onclick=()=>clearAll();
+  controls.forEach(id=>$(id).addEventListener("input",apply));
+  $("sort").onclick=()=>{ascending=!ascending;$("sort").textContent=ascending?"编号 ↑":"编号 ↓";apply()};
+  $("pages").onclick=e=>{const b=e.target.closest("button");if(!b)return;page=Number(b.dataset.page);table();$("catalog").scrollIntoView()};
+  $("rows").onclick=e=>{const tr=e.target.closest("tr");if(tr)location.hash=`task/${tr.dataset.slug}`};
+  $("stats").onclick=e=>{const el=e.target.closest("button");if(!el)return;clearAll(el.classList.contains("active")?"":el.dataset.filter);$("catalog").scrollIntoView()};
+  document.addEventListener("keydown",e=>{if(e.key==="/"&&!modal.open&&document.activeElement!==$("search")){e.preventDefault();$("search").focus()}});
+  window.addEventListener("hashchange",route);
+  function highlight(){
+    const bottom=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-5;
+    const id=bottom||$("rules").getBoundingClientRect().top<130?"rules":$("catalog").getBoundingClientRect().top<130?"catalog":"overview";
+    document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("current",a.hash==="#"+id));
+  }
+  window.addEventListener("scroll",highlight,{passive:true});
+  window.addEventListener("resize",mesh);
+  stats();apply();route();highlight();mesh();
+}
+window.addEventListener("DOMContentLoaded",boot);
+</script>
+</body>
+</html>
